@@ -140,9 +140,13 @@
 .zx-wave{animation:zxWave 5s ease-in-out infinite}
 @keyframes zxPetal{0%{transform:translate(0,-10px) rotate(0deg);opacity:0}16%{opacity:.95}100%{transform:translate(-42px,120px) rotate(160deg);opacity:0}}
 .zx-petal{animation:zxPetal 7s linear infinite}
+.zx-rain-drop{animation:zxRainDrop 1.15s linear infinite}
+.zx-blink{transform-box:fill-box;transform-origin:center;animation:zxBlink 4.6s ease-in-out infinite}
+@keyframes zxBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+@keyframes zxRainDrop{0%{transform:translateY(-14px);opacity:0}25%{opacity:.8}100%{transform:translateY(30px);opacity:0}}
 @keyframes zxShoot{0%,72%{opacity:0;transform:translate(46px,-24px)}82%{opacity:1}100%{opacity:0;transform:translate(-70px,38px)}}
 .zx-shoot{animation:zxShoot 6.5s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.zx-wave,.zx-petal,.zx-shoot{animation:none}}
+@media (prefers-reduced-motion:reduce){.zx-wave,.zx-petal,.zx-shoot,.zx-rain-drop,.zx-blink{animation:none}}
 
 /* zx dock-safe: dialogs/drawers/bottom panels keep clear of the Muse dock & home indicator.
    On the exported standalone web page --bottom-padding is unset, so offsets are unchanged. */
@@ -5579,7 +5583,8 @@ function Ebe({itemId:e}){if(e.indexOf("wallpaper-")===0){let wp=zxWallpapers.fin
         null,
         e.zxBoard&&Xe.jsxDEV("section",{className:"anim-pop fixed inset-x-3 top-[64px] bottom-[112px] z-50 mx-auto max-w-2xl overflow-y-auto rounded-[28px] bg-[var(--surface)]/97 p-5 shadow-2xl","aria-label":"任务指南小镇公示板",children:[
           Xe.jsxDEV("div",{className:"flex items-start justify-between gap-3",children:[Xe.jsxDEV("h2",{className:"font-display text-2xl",children:"任务指南 · 小镇公示板"},void 0,!1,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:()=>e.zxSetBoard(!1),"aria-label":"关闭任务指南",className:"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--border)]/60 font-bold",children:"×"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV("div",{className:"mt-3 rounded-3xl bg-[#FFF6E0] px-4 py-3 dark:bg-black/20",children:[Xe.jsxDEV("p",{className:"text-sm font-bold leading-relaxed",children:"桃桃：镇长，今天先学一节，下课去小公园玩，顺路喝杯奶茶，我陪你。点下面 Dock 中间的粉色按钮就能开始学习。"},void 0,!1,void 0,this),Xe.jsxDEV("ul",{className:"mt-2 space-y-1.5 text-sm leading-relaxed",children:[Xe.jsxDEV("li",{children:[t.daily.todaySeconds>=t.daily.goalMinutes*60?"✓ ":"○ ","今日任务：学满 ",t.daily.goalMinutes," 分钟（已学 ",Math.round(t.daily.todaySeconds/60)," 分钟）"]},void 0,!0,void 0,this),Xe.jsxDEV("li",{children:["○ 下课去下课小公园玩一次：荡秋千、跳房子、跳皮筋都在西边草地上，点左上角的 🌳 图标"]},void 0,!0,void 0,this),Xe.jsxDEV("li",{children:["○ 顺路去咖啡馆、便利店、学问神社逛逛，点下面「更多」里的「逛小镇」"]},void 0,!0,void 0,this),Xe.jsxDEV("li",{children:["○ 连续学习 ",t.daily.streakDays," 天 · 累计 ",b.totalSessions," 节课，今天也慢慢来"]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV("div",{className:"mt-3 flex flex-wrap gap-2",children:[Xe.jsxDEV("button",{type:"button",onClick:()=>{e.zxSetBoard(!1);zxSetPanel("start")},"aria-label":"打开开始学习",className:"rounded-full bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)] shadow active:scale-95",children:"开始学习"},void 0,!1,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:()=>{e.zxSetBoard(!1);e.onToast("点左上角的 🌳 图标，就去小公园啦")},"aria-label":"去小公园玩",className:"rounded-full bg-[#2E9E6B] px-5 py-2.5 font-bold text-white shadow active:scale-95",children:"去小公园玩"},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),
-          Xe.jsxDEV("p",{className:"mt-1 leading-relaxed text-[var(--dim)]",children:"怎么玩：点下面中间的「开始学习」坐下学一节；下课直接去小镇西边的下课小公园玩，荡秋千、跳房子、跳皮筋、投沙包都在草地上，顺路还能去咖啡馆、便利店、学问神社；累了回「我的房间」坐沙发、躺床上睡一觉，醒来伸个懒腰。"},void 0,!1,void 0,this),
+          Xe.jsxDEV("button",{type:"button","aria-label":"打开错题本，钓鱼答错的单词都在里面，带词性例句翻译",onClick:()=>{let s=document.querySelector('section[aria-label="错题本"]');if(s)s.scrollIntoView({behavior:"smooth",block:"start"})},className:"mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#E8834A] px-5 py-3 font-display text-lg text-white shadow-lg active:scale-95",children:"🎯 错题本 · 钓鱼错词自动收在这里"},void 0,!1,void 0,this),
+          Xe.jsxDEV("p",{className:"mt-3 leading-relaxed text-[var(--dim)]",children:"怎么玩：点下面中间的「开始学习」坐下学一节；下课直接去小镇西边的下课小公园玩，荡秋千、跳房子、跳皮筋、投沙包都在草地上，顺路还能去咖啡馆、便利店、学问神社；累了回「我的房间」坐沙发、躺床上睡一觉，醒来伸个懒腰。"},void 0,!1,void 0,this),
           Xe.jsxDEV("div",{className:"mt-3 grid gap-3 sm:grid-cols-3",children:[
             ["在 3D 小镇里走走","点地面或用方向键沿着马路走，走到楼门口推门进去，再在走廊里选一间教室。也可以点左上角的 🗺 图标，黄色箭头带你走过去。"],
             ["上课不玩手机","选座位坐下开始上课，聊天会锁上；想刷视频就点「我想刷手机」，小伙伴会拉住你。"],
@@ -5606,16 +5611,17 @@ function Ebe({itemId:e}){if(e.indexOf("wallpaper-")===0){let wp=zxWallpapers.fin
 e.zxTab==="rewards"&&Xe.jsxDEV("div",{className:"anim-pop fixed inset-x-3 top-[64px] bottom-[112px] z-40 mx-auto max-w-2xl overflow-y-auto rounded-[28px] bg-[var(--surface)]/97 p-4 shadow-2xl","aria-label":"奖励",children:[Xe.jsxDEV(Iie,{daily:t.daily,hasProfile:!!a,claiming:e.claimingReward,onSetGoal:e.onSetDailyGoal,onClaimDaily:e.onClaimDaily,onClaimStreak:e.onClaimStreak,onNeedProfile:e.onEditProfile},void 0,!1,void 0,this),Xe.jsxDEV(kse,{badges:t.badges},void 0,!1,void 0,this)]},void 0,!0,void 0,this),e.zxTab==="home"&&e.zxExtra&&Xe.jsxDEV("div",{className:"anim-pop fixed inset-x-3 top-[64px] bottom-[112px] z-40 mx-auto max-w-2xl overflow-y-auto rounded-[28px] bg-[var(--surface)]/97 p-4 shadow-2xl","aria-label":"我的房间",children:[Xe.jsxDEV("button",{type:"button",onClick:()=>{e.zxSetTab("study");zxSetPanel("garden")},"aria-label":"打开我的后院，种盆栽",className:"mb-3 flex w-full items-center justify-center gap-2 rounded-[24px] px-5 py-4 font-display text-xl text-white shadow-xl active:scale-[.98]",style:{background:"linear-gradient(135deg,#2E9E6B,#5FA86B 55%,#FFC93C)",boxShadow:"0 14px 32px rgba(46,158,107,.4)"},children:[Xe.jsxDEV("span",{style:{fontSize:30,lineHeight:1},"aria-hidden":!0,children:"🪴"},void 0,!1,void 0,this),Xe.jsxDEV("span",{className:"text-left",children:[Xe.jsxDEV("span",{className:"block",children:"我的后院 · 种盆栽"},void 0,!1,void 0,this),Xe.jsxDEV("span",{className:"block text-[13px] font-bold text-white/90",children:"每专心一次种一盆，短时小苗便宜，长时大盆好看"},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV("div",{className:"flex flex-wrap gap-2",children:[Xe.jsxDEV("button",{type:"button",onClick:e.onOpenHome,"aria-label":"打开我的小房间",className:"rounded-full bg-[#5FA86B] px-5 py-2.5 font-bold text-white shadow active:scale-95",children:"进我的小房间"},void 0,!1,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:e.onOpenShop,"aria-label":"打开小镇商店",className:"rounded-full bg-[#FFC93C] px-4 py-2.5 font-bold text-[#5A3A00] shadow active:scale-95",children:"商店"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV(Tse,{diary:t.diary,busy:e.zxExtra.diaryBusy,onAdd:e.zxExtra.onAddDiary,onDelete:e.zxExtra.onDeleteDiary},void 0,!1,void 0,this),Xe.jsxDEV(Lse,{me:a,ambience:e.ambience,onPhoto:e.zxExtra.onPhoto,onToast:e.onToast},void 0,!1,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV("section",{ref:d,className:"fixed inset-0 z-30","aria-label":"自习小镇游戏画面",children:[Xe.jsxDEV(cse,{buildings:M,avatar:a?.avatar??Ko,displayName:a?.displayName??"我",posRef:e.townPosRef,walkRequest:l,onArriveBuilding:_,ambience:e.ambience},void 0,!1,void 0,this),Xe.jsxDEV("div",{className:"pointer-events-none absolute inset-0 z-40","aria-label":"小镇悬浮入口",children:[Xe.jsxDEV("div",{className:"absolute left-2 top-2 flex max-w-[calc(100%-60px)] flex-wrap items-center gap-1",children:[Xe.jsxDEV("span",{className:"pointer-events-auto flex items-center gap-1 rounded-full bg-white/70 py-0.5 pl-1 pr-3 text-[11px] font-extrabold text-[#5A3A26] shadow backdrop-blur",children:[Xe.jsxDEV(Sie,{avatar:a?.avatar??Ko,className:"h-5"},void 0,!1,void 0,this),a?.displayName??"我"," · Lv.",a?AE(a.xp).level:1]},void 0,!0,void 0,this),a?Xe.jsxDEV("span",{className:"pointer-events-auto rounded-full px-2 py-0.5 text-[11px] font-extrabold text-[#8A5A00] shadow backdrop-blur",style:{backgroundColor:"rgba(255,241,207,0.72)"},children:[a.coins," 金币"]},void 0,!0,void 0,this):Xe.jsxDEV("button",{type:"button",onClick:e.onEditProfile,"aria-label":"创建我的角色",className:"pointer-events-auto rounded-full bg-[var(--accent)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--on-accent)] shadow active:scale-95",style:{opacity:0.9},children:"创建角色"},void 0,!1,void 0,this),Xe.jsxDEV("span",{className:"pointer-events-auto hidden rounded-full bg-white/60 px-2 py-0.5 text-[11px] font-bold text-[#2E6B4F] shadow backdrop-blur sm:block",children:["今天 ",Dse(b.todaySeconds)," · 连续 ",b.streakDays," 天"]},void 0,!0,void 0,this),a?.examName&&Fy(a.examDate)!==null&&Xe.jsxDEV("span",{className:"pointer-events-auto rounded-full px-2 py-0.5 text-[11px] font-bold text-white shadow backdrop-blur",style:{backgroundColor:"rgba(232,74,107,0.8)"},"aria-label":`距离${a.examName}还有 ${Math.max(0,Fy(a.examDate)??0)} 天`,children:["🚩 ",a.examName," ",Math.max(0,Fy(a.examDate)??0)," 天"]},void 0,!0,void 0,this),e.timerPhase!=="idle"&&e.timerRoomId&&Xe.jsxDEV("button",{type:"button",onClick:()=>e.onEnterRoom(e.timerRoomId??"free"),"aria-label":"回教室",className:"pointer-events-auto rounded-full px-2 py-0.5 text-[11px] font-extrabold text-[#8A5A00] shadow backdrop-blur active:scale-95",style:{backgroundColor:"rgba(255,241,207,0.72)"},children:[e.timerPhase==="focus"?"上课中":"休息中"," ",Cbe(e.remainingMs)," · 回教室"]},void 0,!0,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:()=>zxSetTaskOpen(!zxTaskOpen),"aria-expanded":zxTaskOpen,"aria-label":zxTaskOpen?"收起今日任务":"展开今日任务",className:"pointer-events-auto rounded-full px-2 py-0.5 text-[11px] font-extrabold text-white shadow backdrop-blur active:scale-95",style:{backgroundColor:"rgba(46,158,107,0.78)"},children:["今日任务 ",Math.round(t.daily.todaySeconds/60),"/",t.daily.goalMinutes," 分钟 ",zxTaskOpen?"▴":"▾"]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),zxTaskOpen&&Xe.jsxDEV("div",{className:"anim-pop pointer-events-auto absolute left-2 top-[46px] z-40 w-[min(320px,86vw)] rounded-3xl bg-white/95 p-3.5 shadow-2xl",role:"group","aria-label":"今日任务",children:[Xe.jsxDEV("div",{className:"flex items-center justify-between gap-2",children:[Xe.jsxDEV("p",{className:"font-display text-base text-[#2E6B4F]",children:["今日任务 · 已学 ",Math.round(t.daily.todaySeconds/60)," / ",t.daily.goalMinutes," 分钟"]},void 0,!0,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:()=>zxSetTaskOpen(!1),"aria-label":"收起今日任务",className:"flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DFF6E8] font-bold text-[#2E6B4F]",children:"×"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),Xe.jsxDEV("div",{className:"mt-2 h-2.5 overflow-hidden rounded-full bg-[#E4F2E4]",children:Xe.jsxDEV("div",{className:"h-full rounded-full bg-gradient-to-r from-[#5ED6A5] to-[#FFC93C]",style:{width:Math.min(100,t.daily.todaySeconds/(t.daily.goalMinutes*60)*100)+"%"}} ,void 0,!1,void 0,this)},void 0,!1,void 0,this),Xe.jsxDEV("p",{className:"mt-2 text-[13px] font-bold leading-relaxed text-[#5A3A26]",children:t.daily.todaySeconds>=t.daily.goalMinutes*60?"桃桃（陪读）：今日任务完成！去草地荡秋千，或去咖啡馆、便利店、神社逛逛。":"桃桃（陪读）：今天先学一节，下课去小公园玩，顺路喝杯奶茶，我陪你。"},void 0,!1,void 0,this),Xe.jsxDEV("p",{className:"mt-1 text-[12px] font-bold text-[#7A7396]",children:["连续学习 ",t.daily.streakDays," 天 · 累计 ",b.totalSessions," 节课"]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),zxPanel==="more"&&Xe.jsxDEV("section",{className:"anim-pop pointer-events-auto absolute inset-x-2 z-40 mx-auto max-w-xl rounded-[28px] bg-white/95 p-4 shadow-2xl ring-1 ring-black/5",style:{bottom:"calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))"},"aria-label":"更多入口",children:[
             Xe.jsxDEV("div",{className:"flex items-center justify-between gap-3",children:[Xe.jsxDEV("h2",{className:"font-display text-xl text-[#5A3A26]",children:"更多"},void 0,!1,void 0,this),Xe.jsxDEV("button",{type:"button",onClick:()=>zxSetPanel(null),"aria-label":"关闭更多",className:"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFF1CF] font-bold text-[#8A5A00] active:scale-95",children:"×"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),
             Xe.jsxDEV("div",{className:"mt-3 grid grid-cols-3 gap-2",children:[
-              ["rewards","奖励","🎁"],["community","社区","👥"],["board","任务指南","📋"],["places","逛小镇","🏘"],["garden","后院花园","🪴"],["search","搜教室","🔍"],["style","换造型","👗"]
+              ["mistakes","错题本","🎯"],["rewards","奖励","🎁"],["community","社区","👥"],["board","任务指南","📋"],["places","逛小镇","🏘"],["garden","后院花园","🪴"],["search","搜教室","🔍"],["style","换造型","👗"]
             ].map((C)=>Xe.jsxDEV("button",{type:"button","aria-label":C[1],onClick:()=>{
-              if(C[0]==="rewards"){e.zxSetTab("rewards");zxSetPanel(null)}
+              if(C[0]==="mistakes"){e.zxSetTab("study");e.zxSetBoard(!0);zxSetPanel(null);setTimeout(()=>{let s=document.querySelector('section[aria-label="错题本"]');if(s)s.scrollIntoView({behavior:"smooth",block:"start"})},380)}
+              else if(C[0]==="rewards"){e.zxSetTab("rewards");zxSetPanel(null)}
               else if(C[0]==="community"){e.zxSetTab("community");zxSetPanel(null)}
               else if(C[0]==="board"){e.zxSetTab("study");e.zxSetBoard(!0);zxSetPanel(null)}
               else if(C[0]==="places"){zxSetPanel("places")}
               else if(C[0]==="garden"){zxSetPanel("garden")}
               else if(C[0]==="search"){zxSetPanel("search")}
               else if(C[0]==="style"){zxSetPanel(null);e.onEditProfile()}
-            },className:"flex flex-col items-center gap-1 rounded-3xl bg-[#FFF6E8] px-2 py-3 text-[13px] font-extrabold text-[#5A3A26] active:scale-95",children:[Xe.jsxDEV("span",{style:{fontSize:22,lineHeight:1},"aria-hidden":!0,children:C[2]},void 0,!1,void 0,this),C[1]]},C[0],!0,void 0,this))},void 0,!1,void 0,this),
+            },className:"flex flex-col items-center gap-1 rounded-3xl px-2 py-3 text-[13px] font-extrabold active:scale-95 "+(C[0]==="mistakes"?"bg-[#FFE3D3] text-[#B5502E] ring-2 ring-[#E8834A]":"bg-[#FFF6E8] text-[#5A3A26]"),children:[Xe.jsxDEV("span",{style:{fontSize:22,lineHeight:1},"aria-hidden":!0,children:C[2]},void 0,!1,void 0,this),C[1]]},C[0],!0,void 0,this))},void 0,!1,void 0,this),
             Xe.jsxDEV("button",{type:"button","aria-label":"导出独立网页版并查看 GitHub Pages 部署步骤",onClick:()=>{zxSetPanel(null);let b=document.getElementById("zxs-export-btn");if(b)b.click()},className:"mt-2 w-full rounded-full bg-[#FFF1CF] py-3 text-[13px] font-extrabold text-[#8A5A00] active:scale-95",children:"导出网页版 · 发给家人玩"},void 0,!1,void 0,this)
           ]},void 0,!0,void 0,this),
           Xe.jsxDEV("nav",{className:"pointer-events-auto absolute inset-x-2 z-40 mx-auto grid items-end gap-1 rounded-[28px] bg-white/95 px-2 pb-2 pt-2 shadow-2xl ring-1 ring-black/5",style:{maxWidth:560,gridTemplateColumns:"repeat(7,minmax(0,1fr))",bottom:"calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))",backdropFilter:"blur(10px)"},"aria-label":"小镇主要入口",children:[
@@ -6041,6 +6047,23 @@ var zxLofiTracks=[
   chords:[[53,57,60,64],[57,60,64,67],[57,60,65,69],[55,59,62,67]],scale:[60,64,65,69,72]},
  {name:"考试周冲刺",desc:"lofi · 节奏稍快提神",bpm:88,rain:0,roots:[45,43,41,48],
   chords:[[57,60,64,67],[55,59,62,67],[53,57,60,64],[55,60,64,67]],scale:[64,67,69,72,74,76]}
+,
+ {name:"窗边晚自习",desc:"lofi · 暖黄台灯下的慢拍",bpm:70,rain:0,roots:[41,45,46,43],
+  chords:[[53,57,60,64],[57,60,64,67],[58,62,65,69],[55,59,62,65]],scale:[53,57,60,62,64,67,69]},
+ {name:"雨夜书桌",desc:"lofi · 雨声垫着爵士和弦",bpm:66,rain:0.013,roots:[43,46,41,45],
+  chords:[[55,58,62,65],[58,62,65,69],[53,57,60,64],[57,60,64,67]],scale:[55,58,60,62,65,67,70]},
+ {name:"午后咖啡馆",desc:"lofi · 明亮一点的摇摆",bpm:80,rain:0,roots:[48,43,45,41],
+  chords:[[60,64,67,71],[55,59,62,65],[57,60,64,67],[53,57,60,64]],scale:[60,62,64,67,69,71,74]},
+ {name:"黄昏天台",desc:"lofi · 晚霞和微风",bpm:72,rain:0,roots:[46,41,43,45],
+  chords:[[58,62,65,69],[53,57,60,64],[55,59,62,65],[57,60,64,67]],scale:[58,60,62,65,67,69,72]},
+ {name:"自习室角落",desc:"lofi · 翻书声旁边的拍子",bpm:68,rain:0,roots:[45,41,43,46],
+  chords:[[57,60,64,67],[53,57,60,64],[55,59,62,65],[58,62,65,69]],scale:[57,60,62,64,67,69,72]},
+ {name:"爵士咖啡馆",desc:"爵士 · 行走低音和刷子鼓",bpm:84,rain:0,roots:[43,48,45,41],
+  chords:[[55,59,62,65],[60,64,67,71],[57,60,64,67],[53,57,60,64]],scale:[55,59,60,62,64,67,71]},
+ {name:"晨光钢琴",desc:"钢琴 · 清晨第一杯水",bpm:64,rain:0,roots:[48,45,41,43],
+  chords:[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],scale:[60,64,67,69,72,74,76]},
+ {name:"雨声钢琴",desc:"雨声 · 雨点和琴键一起落",bpm:62,rain:0.016,roots:[45,43,41,46],
+  chords:[[57,60,64,67],[55,59,62,65],[53,57,60,64],[58,62,65,69]],scale:[57,60,62,64,65,67,69]}
 ];
 function zxLofiFreq(m){return 440*Math.pow(2,(m-69)/12);}
 /* zx 沉浸封面：默认窗边女孩，另有晨光/海边/森林/樱花/星空可选 */
@@ -6050,7 +6073,11 @@ var zxCovers=[
  {id:"ocean",label:"海边晚风"},
  {id:"forest",label:"森林小屋"},
  {id:"sakura",label:"樱花教室"},
- {id:"starry",label:"星空天台"}
+ {id:"starry",label:"星空天台"},
+ {id:"sakura-train",label:"樱花电车"},
+ {id:"seaside-lighthouse",label:"海边灯塔"},
+ {id:"rain-cafe",label:"雨天咖啡馆"},
+ {id:"star-camp",label:"星空露营"}
 ];
 function zxCoverScene(id,portrait,h){
  var stars=[],i;
@@ -6182,6 +6209,154 @@ function zxCoverScene(id,portrait,h){
     h("path",{d:"M318 538 Q322 541 326 538 M332 538 Q336 541 340 538",fill:"none",stroke:"#5A4632",strokeWidth:"2.4",strokeLinecap:"round"})
    )
   ];
+ }else if(id==="sakura-train"){
+  var petals2=[];
+  for(i=0;i<26;i++)petals2.push(h("ellipse",{key:i,cx:40+((i*61)%640),cy:70+((i*47)%380),rx:8,ry:5,fill:i%3?"#FFC7D6":"#FF9DBE",opacity:"0.92",
+   className:"zx-petal",style:{animationDelay:(i%10*0.5)+"s"},transform:"rotate("+(i*41%70-35)+" "+(40+((i*61)%640))+" "+(70+((i*47)%380))+")"}));
+  body=[
+   h("defs",{key:"d"},h("linearGradient",{id:"zx-cov-train",x1:"0",y1:"0",x2:"0",y2:"1"},
+    h("stop",{offset:"0",stopColor:"#FDE8F0"}),h("stop",{offset:"0.55",stopColor:"#FFD9E2"}),h("stop",{offset:"1",stopColor:"#FFE9D6"}))),
+   h("rect",{key:"bg",x:"0",y:"-240",width:"720",height:"1120",fill:"url(#zx-cov-train)"}),
+   h("circle",{key:"sun",cx:"360",cy:"150",r:"46",fill:"#FFE9A8",opacity:"0.95"}),
+   h("path",{key:"hill",d:"M0 470 Q180 410 360 452 Q540 410 720 462 L720 880 L0 880 Z",fill:"#B8DCA8"}),
+   h("g",{key:"trees"},
+    h("path",{d:"M120 520 Q128 420 108 352 Q148 412 182 380 Q156 448 158 520 Z",fill:"#6B4632"}),
+    h("circle",{cx:"122",cy:"322",r:"66",fill:"#FFC7D6"}),h("circle",{cx:"182",cy:"292",r:"50",fill:"#FFD9E2"}),
+    h("circle",{cx:"66",cy:"290",r:"44",fill:"#FFB3C8"}),
+    h("path",{d:"M600 520 Q592 428 612 360 Q574 418 542 388 Q566 452 564 520 Z",fill:"#6B4632"}),
+    h("circle",{cx:"602",cy:"330",r:"60",fill:"#FFC7D6"}),h("circle",{cx:"546",cy:"300",r:"46",fill:"#FFD9E2"}),
+    h("circle",{cx:"654",cy:"298",r:"40",fill:"#FFB3C8"})),
+   h("g",{key:"tram"},
+    h("rect",{x:"196",y:"330",width:"328",height:"150",rx:"26",fill:"#FFF6EA",stroke:"#8A5A6E",strokeWidth:"4"}),
+    h("rect",{x:"196",y:"424",width:"328",height:"56",rx:"24",fill:"#F28AB2"}),
+    h("rect",{x:"184",y:"306",width:"352",height:"34",rx:"16",fill:"#E86A92",stroke:"#8A5A6E",strokeWidth:"4"}),
+    [222,292,362,432].map(function(x,j){return h("rect",{key:j,x:x,y:"352",width:"52",height:"56",rx:"10",fill:"#BFE3F2",stroke:"#8A5A6E",strokeWidth:"3.4"});}),
+    h("circle",{cx:"248",cy:"380",r:"13",fill:"#FFE3C2"}),h("path",{d:"M235 408 Q248 392 261 408 Z",fill:"#7A4A9E"}),
+    h("circle",{cx:"388",cy:"380",r:"13",fill:"#FFE3C2"}),h("path",{d:"M375 408 Q388 392 401 408 Z",fill:"#2E9E6B"}),
+    h("circle",{cx:"458",cy:"380",r:"12",fill:"#F6BC7A"}),
+    h("polygon",{points:"446,372 450,358 458,370",fill:"#F2A65A"}),h("polygon",{points:"460,370 468,358 470,372",fill:"#F2A65A"}),
+    h("rect",{x:"330",y:"440",width:"60",height:"40",rx:"8",fill:"#FFF6EA",stroke:"#8A5A6E",strokeWidth:"3"}),
+    h("text",{x:"360",y:"467",textAnchor:"middle",fontSize:"19",fontWeight:"900",fill:"#C94A6B"},"自习号"),
+    h("circle",{cx:"252",cy:"500",r:"24",fill:"#5A4632"}),h("circle",{cx:"252",cy:"500",r:"10",fill:"#C9B8A8"}),
+    h("circle",{cx:"468",cy:"500",r:"24",fill:"#5A4632"}),h("circle",{cx:"468",cy:"500",r:"10",fill:"#C9B8A8"})),
+   h("g",{key:"rails",stroke:"#8A7A6A",strokeWidth:"6",strokeLinecap:"round"},
+    h("path",{d:"M60 528 L660 528"}),h("path",{d:"M60 548 L660 548"})),
+   h("g",{key:"ties",stroke:"#A88A6A",strokeWidth:"7",strokeLinecap:"round"},
+    [110,190,270,350,430,510,590].map(function(x,j){return h("path",{key:j,d:"M"+x+" 520 L"+x+" 556"});})),
+   h("g",{key:"petals"},petals2),
+   h("text",{key:"quote",x:"360",y:"626",textAnchor:"middle",fontSize:"23",fontWeight:"800",fill:"#B87A92",style:{letterSpacing:2}},"next stop, your dream")
+  ];
+ }else if(id==="seaside-lighthouse"){
+  body=[
+   h("defs",{key:"d"},h("linearGradient",{id:"zx-cov-light",x1:"0",y1:"0",x2:"0",y2:"1"},
+    h("stop",{offset:"0",stopColor:"#BFE8F7"}),h("stop",{offset:"0.5",stopColor:"#E8F7F2"}),h("stop",{offset:"1",stopColor:"#FFF3D6"}))),
+   h("rect",{key:"bg",x:"0",y:"-240",width:"720",height:"1120",fill:"url(#zx-cov-light)"}),
+   h("circle",{key:"sun",cx:"150",cy:"130",r:"40",fill:"#FFD66B",stroke:"#E8A53C",strokeWidth:"4"}),
+   h("g",{key:"clouds",fill:"#FFFFFF",opacity:"0.95"},
+    h("ellipse",{cx:"480",cy:"120",rx:"70",ry:"23"}),h("ellipse",{cx:"526",cy:"104",rx:"44",ry:"18"}),
+    h("ellipse",{cx:"250",cy:"190",rx:"54",ry:"17",opacity:"0.85"})),
+   h("path",{key:"birds",d:"M420 190 Q434 176 448 190 Q462 176 476 190 M510 226 Q522 214 534 226 Q546 214 558 226",fill:"none",stroke:"#5E8AA0",strokeWidth:"4",strokeLinecap:"round"}),
+   h("path",{key:"sea",d:"M0 500 Q120 478 240 500 Q360 522 480 500 Q600 478 720 500 L720 880 L0 880 Z",fill:"#4FB3E8"}),
+   h("path",{key:"sea2",d:"M0 560 Q140 538 280 560 Q420 582 560 560 Q650 546 720 558 L720 880 L0 880 Z",fill:"#2E8FC4",opacity:"0.85"}),
+   h("g",{key:"waves",fill:"none",stroke:"#E8F7FF",strokeWidth:"5",strokeLinecap:"round",opacity:"0.9"},
+    h("path",{d:"M70 596 Q104 582 138 596 Q172 610 206 596"}),
+    h("path",{d:"M430 630 Q464 616 498 630 Q532 644 566 630"}),
+    h("path",{d:"M180 676 Q214 662 248 676 Q282 690 316 676"})),
+   h("path",{key:"rock",d:"M286 880 L316 520 Q360 486 404 520 L434 880 Z",fill:"#8A9BA8"}),
+   h("path",{key:"rock2",d:"M316 520 Q360 486 404 520 L412 610 L308 610 Z",fill:"#A8B8C4"}),
+   h("polygon",{key:"beam",points:"360,268 640,196 640,300",fill:"#FFF3A8",opacity:"0.55",className:"zx-lamp-glow"}),
+   h("g",{key:"lighthouse"},
+    h("path",{d:"M318 520 L332 300 L388 300 L402 520 Z",fill:"#FFFFFF",stroke:"#5E7A8A",strokeWidth:"4",strokeLinejoin:"round"}),
+    h("path",{d:"M326 448 L394 448 L398 500 L322 500 Z",fill:"#E4574D"}),
+    h("path",{d:"M331 356 L389 356 L392 404 L328 404 Z",fill:"#E4574D"}),
+    h("rect",{x:"348",y:"466",width:"24",height:"40",rx:"10",fill:"#5A4632"}),
+    h("rect",{x:"326",y:"262",width:"68",height:"42",rx:"8",fill:"#FFF3A8",stroke:"#5E7A8A",strokeWidth:"4"}),
+    h("circle",{cx:"360",cy:"283",r:"13",fill:"#FFD66B",className:"zx-lamp-glow"}),
+    h("polygon",{points:"316,264 360,222 404,264",fill:"#C94A3E",stroke:"#8A3226",strokeWidth:"4",strokeLinejoin:"round"}),
+    h("circle",{cx:"360",cy:"216",r:"8",fill:"#C94A3E"})),
+   h("g",{key:"boat"},
+    h("path",{d:"M120 640 L196 640 L178 672 L138 672 Z",fill:"#C97A5E",stroke:"#8A4A32",strokeWidth:"3.4",strokeLinejoin:"round"}),
+    h("path",{d:"M158 640 L158 584",stroke:"#8A4A32",strokeWidth:"5",strokeLinecap:"round"}),
+    h("polygon",{points:"162,588 162,636 196,636",fill:"#FFFFFF",stroke:"#C9B8A8",strokeWidth:"3"}),
+    h("polygon",{points:"154,596 154,636 128,636",fill:"#FFD9E2",stroke:"#C9B8A8",strokeWidth:"3"})),
+   h("text",{key:"quote",x:"360",y:"740",textAnchor:"middle",fontSize:"23",fontWeight:"800",fill:"#E8F7FF",style:{letterSpacing:2}},"the sea keeps your pace")
+  ];
+ }else if(id==="rain-cafe"){
+  var drops=[];
+  for(i=0;i<44;i++)drops.push(h("path",{key:i,d:"M"+(30+((i*53)%660))+" "+(40+((i*67)%520))+" l-9 26",stroke:"#A8C8E8",strokeWidth:"3.4",strokeLinecap:"round",opacity:"0.75",
+   className:"zx-rain-drop",style:{animationDelay:(i%9*0.28)+"s"}}));
+  body=[
+   h("defs",{key:"d"},h("linearGradient",{id:"zx-cov-cafe",x1:"0",y1:"0",x2:"0",y2:"1"},
+    h("stop",{offset:"0",stopColor:"#3A3E5E"}),h("stop",{offset:"0.55",stopColor:"#5E5468"}),h("stop",{offset:"1",stopColor:"#7A5E4A"}))),
+   h("rect",{key:"bg",x:"0",y:"-240",width:"720",height:"1120",fill:"url(#zx-cov-cafe)"}),
+   h("g",{key:"shop"},
+    h("rect",{x:"196",y:"250",width:"328",height:"330",rx:"14",fill:"#FFF3E2",stroke:"#5A4632",strokeWidth:"4"}),
+    h("path",{d:"M176 262 L544 262 L516 196 L204 196 Z",fill:"#E88AA0",stroke:"#A85A6E",strokeWidth:"4",strokeLinejoin:"round"}),
+    [232,296,360,424,488].map(function(x,j){return h("path",{key:j,d:"M"+x+" 200 L"+(x-8)+" 258",stroke:"#FFF3E2",strokeWidth:"13",opacity:"0.85"});}),
+    h("rect",{x:"226",y:"292",width:"168",height:"176",rx:"12",fill:"#FFE9B8",stroke:"#8A6A4A",strokeWidth:"4"}),
+    h("path",{d:"M310 292 L310 468 M226 380 L394 380",stroke:"#8A6A4A",strokeWidth:"4"}),
+    h("circle",{cx:"268",cy:"356",r:"24",fill:"#FFE3C2"}),
+    h("path",{d:"M244 356 Q242 318 268 316 Q294 318 292 356 Q294 392 284 404 L252 404 Q242 392 244 356 Z",fill:"#6B3A2A"}),
+    h("circle",{cx:"268",cy:"308",r:"12",fill:"#6B3A2A"}),
+    h("path",{d:"M252 468 Q268 430 284 468 Z",fill:"#C94A6B"}),
+    h("rect",{x:"282",y:"424",width:"34",height:"24",rx:"4",fill:"#FFFFFF",stroke:"#C9B8A8",strokeWidth:"2.6",transform:"rotate(-8 299 436)"}),
+    h("circle",{cx:"352",cy:"336",r:"19",fill:"#FFF3A8",className:"zx-lamp-glow"}),
+    h("path",{d:"M352 355 L352 396 M336 396 L368 396",stroke:"#8A6A4A",strokeWidth:"4",strokeLinecap:"round"}),
+    h("rect",{x:"422",y:"292",width:"72",height:"288",rx:"12",fill:"#8A5A33",stroke:"#5A3A1E",strokeWidth:"4"}),
+    h("rect",{x:"436",y:"310",width:"44",height:"86",rx:"8",fill:"#FFE9B8",stroke:"#5A3A1E",strokeWidth:"3"}),
+    h("circle",{cx:"482",cy:"448",r:"6",fill:"#FFD66B"}),
+    h("rect",{x:"290",y:"132",width:"140",height:"44",rx:"22",fill:"#5A4632"}),
+    h("text",{x:"360",y:"162",textAnchor:"middle",fontSize:"22",fontWeight:"900",fill:"#FFE9B8"},"雨天咖啡馆")),
+   h("path",{key:"ground",d:"M0 580 L720 580 L720 880 L0 880 Z",fill:"#4A4260"}),
+   h("ellipse",{key:"puddle",cx:"300",cy:"640",rx:"110",ry:"17",fill:"#6E7AA8",opacity:"0.8"}),
+   h("ellipse",{key:"puddle2",cx:"520",cy:"700",rx:"84",ry:"14",fill:"#6E7AA8",opacity:"0.7"}),
+   h("g",{key:"cup"},
+    h("path",{d:"M120 668 L196 668 L186 724 L130 724 Z",fill:"#FFFFFF",stroke:"#C9B8A8",strokeWidth:"3.4",strokeLinejoin:"round"}),
+    h("path",{d:"M196 682 Q224 686 218 704 Q212 720 190 716",fill:"none",stroke:"#C9B8A8",strokeWidth:"5"}),
+    h("path",{d:"M142 648 Q136 632 144 618 M164 648 Q158 632 166 618",fill:"none",stroke:"#FFF3E2",strokeWidth:"4.4",strokeLinecap:"round",opacity:"0.9"}),
+    h("path",{d:"M150 692 C142 682 130 690 136 700 C140 707 150 712 150 712 C150 712 160 707 164 700 C170 690 158 682 150 692 Z",fill:"#F28AB2"})),
+   h("g",{key:"rain"},drops),
+   h("text",{key:"quote",x:"410",y:"772",textAnchor:"middle",fontSize:"23",fontWeight:"800",fill:"#E8D4C8",style:{letterSpacing:2}},"rain outside, warm inside")
+  ];
+ }else if(id==="star-camp"){
+  body=[
+   h("defs",{key:"d"},h("linearGradient",{id:"zx-cov-camp",x1:"0",y1:"0",x2:"0",y2:"1"},
+    h("stop",{offset:"0",stopColor:"#101736"}),h("stop",{offset:"0.6",stopColor:"#24305E"}),h("stop",{offset:"1",stopColor:"#2E4A4A"}))),
+   h("rect",{key:"bg",x:"0",y:"-240",width:"720",height:"1120",fill:"url(#zx-cov-camp)"}),
+   h("g",{key:"stars"},stars),
+   h("circle",{key:"moon",cx:"588",cy:"140",r:"36",fill:"#FFF3C8"}),
+   h("circle",{key:"mooncut",cx:"572",cy:"128",r:"30",fill:"#16204A"}),
+   h("path",{key:"shoot",d:"M150 110 L240 66",stroke:"#FFF3C8",strokeWidth:"4",strokeLinecap:"round",className:"zx-shoot"}),
+   h("g",{key:"pines",fill:"#1E3A34"},
+    [70,140,580,650].map(function(x,j){return h("g",{key:j},
+     h("polygon",{points:x+",300 "+(x-44)+",470 "+(x+44)+",470"}),
+     h("polygon",{points:x+",380 "+(x-52)+",560 "+(x+52)+",560"}),
+     h("rect",{x:x-8,y:"556",width:"16",height:"44",fill:"#4A3226"}));})),
+   h("path",{key:"ground",d:"M0 580 Q360 540 720 580 L720 880 L0 880 Z",fill:"#24423A"}),
+   h("g",{key:"tent"},
+    h("polygon",{points:"360,340 196,580 524,580",fill:"#F2A65A",stroke:"#B86E32",strokeWidth:"4",strokeLinejoin:"round"}),
+    h("polygon",{points:"360,340 524,580 430,580",fill:"#E88A3C",opacity:"0.75"}),
+    h("polygon",{points:"360,436 296,580 424,580",fill:"#5A3A26"}),
+    h("polygon",{points:"360,436 424,580 382,580",fill:"#FFE9B8"}),
+    h("path",{d:"M360 340 L360 306",stroke:"#B86E32",strokeWidth:"5",strokeLinecap:"round"}),
+    h("polygon",{points:"360,306 398,316 360,328",fill:"#FF8FB5"}),
+    h("circle",{cx:"360",cy:"520",r:"17",fill:"#FFE3C2"}),
+    h("path",{d:"M343 520 Q341 492 360 490 Q379 492 377 520 Q378 542 370 550 L350 550 Q342 542 343 520 Z",fill:"#6B3A2A"}),
+    h("rect",{x:"330",y:"546",width:"60",height:"34",rx:"5",fill:"#FFFFFF",stroke:"#C9B8A8",strokeWidth:"2.6"}),
+    h("path",{d:"M360 546 L360 580",stroke:"#C9B8A8",strokeWidth:"2.6"})),
+   h("g",{key:"fire"},
+    h("path",{d:"M250 664 L330 664 M262 648 L318 680 M318 648 L262 680",stroke:"#6B4226",strokeWidth:"11",strokeLinecap:"round"}),
+    h("path",{d:"M290 588 Q322 630 306 660 Q290 678 274 660 Q258 630 290 588 Z",fill:"#FF9A3C",className:"zx-lamp-glow"}),
+    h("path",{d:"M290 618 Q306 640 298 658 Q290 668 282 658 Q274 640 290 618 Z",fill:"#FFD66B"}),
+    h("circle",{cx:"290",cy:"648",r:"52",fill:"#FFB59A",opacity:"0.22",className:"zx-lamp-glow"})),
+   h("g",{key:"cat"},
+    h("ellipse",{cx:"452",cy:"664",rx:"40",ry:"17",fill:"#F2A65A",stroke:"#4A3226",strokeWidth:"2.6"}),
+    h("circle",{cx:"420",cy:"656",r:"16",fill:"#F6BC7A",stroke:"#4A3226",strokeWidth:"2.6"}),
+    h("polygon",{points:"408,646 412,632 421,643",fill:"#F2A65A",stroke:"#4A3226",strokeWidth:"2.2"}),
+    h("polygon",{points:"424,643 433,632 435,646",fill:"#F2A65A",stroke:"#4A3226",strokeWidth:"2.2"}),
+    h("path",{d:"M412 658 Q416 661 420 658 M426 658 Q430 661 434 658",fill:"none",stroke:"#4A3226",strokeWidth:"2.4",strokeLinecap:"round"})),
+   h("text",{key:"quote",x:"360",y:"752",textAnchor:"middle",fontSize:"23",fontWeight:"800",fill:"#FFE9A8",style:{letterSpacing:2}},"study under the stars")
+  ];
  }else{
   var cons=[[120,150],[190,110],[262,146],[330,104],[404,140],[470,96]];
   body=[
@@ -6241,7 +6416,7 @@ function Jse(e){
  var coverState=qn.useState(function(){var v=ky("zixishi-lofi-cover","girl");return zxCovers.some(function(c){return c.id===v;})?v:"girl";}),
      cover=coverState[0],setCover=coverState[1];
  var coverOpenState=qn.useState(false),coverOpen=coverOpenState[0],setCoverOpen=coverOpenState[1];
- var timerStyleState=qn.useState(function(){var v=ky("zixishi-timer-style","classic");return ["classic","ring","minimal","pill"].includes(v)?v:"classic";}),
+ var timerStyleState=qn.useState(function(){var v=ky("zixishi-timer-style","classic");return ["classic","ring","minimal","flip","pill"].includes(v)?v:"classic";}),
      timerStyle=timerStyleState[0],setTimerStyle=timerStyleState[1];
  var nowState=qn.useState(function(){return new Date();}),now=nowState[0],setNow=nowState[1];
  qn.useEffect(function(){var iv=setInterval(function(){setNow(new Date());},1000);return function(){clearInterval(iv);};},[]);
@@ -6468,7 +6643,7 @@ function Jse(e){
   }),
   /* 女孩：头发后层 + 身体 */
   h("g",null,
-   h("path",{d:"M292 250 Q282 400 306 492 L414 492 Q438 400 428 250 Q428 196 360 192 Q292 196 292 250 Z",fill:"#6B3A2A",stroke:ink,strokeWidth:"2.6",strokeLinejoin:"round"}),
+   h("path",{d:"M288 256 Q276 402 300 492 L420 492 Q444 402 432 256 Q430 198 360 194 Q290 198 288 256 Z",fill:"#6B3A2A",stroke:ink,strokeWidth:"2.6",strokeLinejoin:"round"}),
    h("path",{d:"M282 500 L292 398 Q296 356 360 350 Q424 356 428 398 L438 500 Z",fill:"#E88AA0",stroke:ink,strokeWidth:"2.6",strokeLinejoin:"round"}),
    h("path",{d:"M322 500 L328 386 Q360 372 392 386 L398 500 Z",fill:"#F6D9B8",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
    h("path",{d:"M330 356 Q360 372 390 356 L386 332 Q360 344 334 332 Z",fill:"#D97A8E",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
@@ -6476,25 +6651,52 @@ function Jse(e){
   ),
   /* 头（姿态决定倾斜/点头） */
   h("g",{className:"zx-svg-anim "+(pose===1?"zx-head-tilt":"zx-head-bob")},
-   h("circle",{cx:"360",cy:"176",r:"27",fill:"#6B3A2A",stroke:ink,strokeWidth:"2.6"}),
-   h("path",{d:"M338 158 Q360 142 384 160",fill:"none",stroke:"#8A5A3A",strokeWidth:"5",strokeLinecap:"round"}),
-   h("ellipse",{cx:"360",cy:"272",rx:"57",ry:"62",fill:"#FFE3C2",stroke:ink,strokeWidth:"2.6"}),
-   h("path",{d:"M303 262 Q300 200 360 198 Q420 200 417 262 Q404 230 384 240 Q360 224 336 240 Q316 230 303 262 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.4",strokeLinejoin:"round"}),
-   h("path",{d:"M306 252 Q298 330 314 386 L334 380 Q322 318 326 262 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
-   h("path",{d:"M414 252 Q422 330 406 386 L386 380 Q398 318 394 262 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
-   h("ellipse",{cx:"322",cy:"298",rx:"10",ry:"5.5",fill:"#FF9DB0",opacity:"0.75"}),
-   h("ellipse",{cx:"398",cy:"298",rx:"10",ry:"5.5",fill:"#FF9DB0",opacity:"0.75"}),
+   /* 丸子头 + 粉色蝴蝶结 */
+   h("circle",{cx:"360",cy:"198",r:"25",fill:"#7A4630",stroke:ink,strokeWidth:"2.6"}),
+   h("path",{d:"M340 186 Q360 172 382 188",fill:"none",stroke:"#9A6A48",strokeWidth:"5",strokeLinecap:"round"}),
+   h("g",{fill:"#FF8FB5",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"},
+    h("path",{d:"M390 186 L414 172 Q422 186 414 200 Z"}),
+    h("path",{d:"M390 186 L368 174 Q362 188 370 200 Z"}),
+    h("circle",{cx:"390",cy:"186",r:"6.5",fill:"#FF6B9A"})),
+   /* 小耳朵 */
+   h("circle",{cx:"300",cy:"294",r:"10",fill:"#FFE3C2",stroke:ink,strokeWidth:"2.4"}),
+   h("circle",{cx:"420",cy:"294",r:"10",fill:"#FFE3C2",stroke:ink,strokeWidth:"2.4"}),
+   /* 圆脸：宽比高多一点，软下巴 */
+   h("ellipse",{cx:"360",cy:"282",rx:"63",ry:"55",fill:"#FFE9D2",stroke:ink,strokeWidth:"2.6"}),
+   /* 空气刘海：三个小弧 */
+   h("path",{d:"M297 268 Q292 206 360 202 Q428 206 423 268 Q413 240 395 252 Q381 234 360 248 Q339 234 325 252 Q307 240 297 268 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.4",strokeLinejoin:"round"}),
+   h("path",{d:"M322 222 Q360 210 398 222",fill:"none",stroke:"#9A6A48",strokeWidth:"4.4",strokeLinecap:"round",opacity:"0.8"}),
+   /* 两侧自然碎发 */
+   h("path",{d:"M298 252 Q285 332 299 394 Q313 401 319 386 Q307 322 313 264 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
+   h("path",{d:"M422 252 Q435 332 421 394 Q407 401 401 386 Q413 322 407 264 Z",fill:"#7A4630",stroke:ink,strokeWidth:"2.2",strokeLinejoin:"round"}),
+   /* 腮红 */
+   h("ellipse",{cx:"317",cy:"304",rx:"13.5",ry:"7.5",fill:"#FF9DB0",opacity:"0.85"}),
+   h("ellipse",{cx:"403",cy:"304",rx:"13.5",ry:"7.5",fill:"#FF9DB0",opacity:"0.85"}),
+   /* 软眉毛 */
+   h("path",{d:"M320 264 Q334 258 348 263 M372 263 Q386 258 400 264",fill:"none",stroke:"#8A5A3A",strokeWidth:"3.4",strokeLinecap:"round"}),
+   /* 大眼睛：眼白+棕瞳+高光+睫毛，视线随姿态走，会眨眼 */
+   h("g",null,
+    h("ellipse",{cx:"334",cy:"285",rx:"12.5",ry:"15",fill:"#FFFFFF"}),
+    h("ellipse",{cx:"386",cy:"285",rx:"12.5",ry:"15",fill:"#FFFFFF"}),
+    h("circle",{cx:334+(pose===1?3:pose===2?-2:1),cy:286+(pose===1?-3:3),r:"8.4",fill:"#6B3A2A"}),
+    h("circle",{cx:386+(pose===1?3:pose===2?-2:1),cy:286+(pose===1?-3:3),r:"8.4",fill:"#6B3A2A"}),
+    h("circle",{cx:334+(pose===1?3:pose===2?-2:1),cy:286+(pose===1?-3:3),r:"4.1",fill:"#2A1A12"}),
+    h("circle",{cx:386+(pose===1?3:pose===2?-2:1),cy:286+(pose===1?-3:3),r:"4.1",fill:"#2A1A12"}),
+    h("circle",{cx:331.5+(pose===1?3:pose===2?-2:1),cy:282.5+(pose===1?-3:3),r:"2.5",fill:"#FFFFFF"}),
+    h("circle",{cx:383.5+(pose===1?3:pose===2?-2:1),cy:282.5+(pose===1?-3:3),r:"2.5",fill:"#FFFFFF"}),
+    h("circle",{cx:337+(pose===1?3:pose===2?-2:1),cy:289.5+(pose===1?-3:3),r:"1.3",fill:"#FFFFFF",opacity:"0.9"}),
+    h("circle",{cx:389+(pose===1?3:pose===2?-2:1),cy:289.5+(pose===1?-3:3),r:"1.3",fill:"#FFFFFF",opacity:"0.9"}),
+    h("path",{d:"M322 281 Q334 268 346 281 M374 281 Q386 268 398 281",fill:"none",stroke:ink,strokeWidth:"4.4",strokeLinecap:"round"}),
+    h("path",{d:"M322 281 L315 275 M325 274 L319 267 M398 281 L405 275 M395 274 L401 267",fill:"none",stroke:ink,strokeWidth:"3.4",strokeLinecap:"round"}),
+    h("path",{d:"M328 296 Q334 299 340 296 M380 296 Q386 299 392 296",fill:"none",stroke:"#D9A07A",strokeWidth:"2.2",strokeLinecap:"round"})
+   ),
+   /* 小鼻子 + 小嘴 */
+   h("path",{d:"M360 297 Q357.5 302 361 304",fill:"none",stroke:"#D98A6B",strokeWidth:"2.4",strokeLinecap:"round"}),
    pose===1
-    ?h("g",{fill:"none",stroke:ink,strokeWidth:"3",strokeLinecap:"round"},
-      h("path",{d:"M326 278 Q334 273 342 278"}),h("path",{d:"M378 278 Q386 273 394 278"}),
-      h("path",{d:"M324 264 Q334 260 344 263"}),h("path",{d:"M376 263 Q386 260 396 264"}))
-    :h("g",{fill:"none",stroke:ink,strokeWidth:"3",strokeLinecap:"round"},
-      h("path",{d:"M326 276 Q334 282 342 276"}),h("path",{d:"M378 276 Q386 282 394 276"}),
-      h("path",{d:"M324 262 Q334 258 344 261"}),h("path",{d:"M376 261 Q386 258 396 262"})),
-   h("path",{d:"M360 284 Q357 294 361 297",fill:"none",stroke:"#D98A6B",strokeWidth:"2.4",strokeLinecap:"round"}),
-   pose===1
-    ?h("circle",{cx:"360",cy:"310",r:"4.5",fill:"#C96F6B"})
-    :h("path",{d:"M352 308 Q360 313 368 308",fill:"none",stroke:"#C96F6B",strokeWidth:"2.8",strokeLinecap:"round"})
+    ?h("ellipse",{cx:"360",cy:"315",rx:"4.6",ry:"5.4",fill:"#C96F6B",stroke:ink,strokeWidth:"1.6"})
+    :h("g",null,
+      h("path",{d:"M351 313 Q360 320 369 313 Q360 326 351 313 Z",fill:"#E88A8A",stroke:"#C96F6B",strokeWidth:"2.2",strokeLinejoin:"round"}),
+      h("path",{d:"M355 318 Q360 321 365 318",fill:"none",stroke:"#FFF3E2",strokeWidth:"2.2",strokeLinecap:"round"}))
   ),
   pose===1?h("g",{fill:"#FFF3E2"},
    h("circle",{cx:"448",cy:"238",r:"6",className:"zx-thought"}),
@@ -6629,6 +6831,24 @@ function Jse(e){
      h("div",{style:{marginTop:6,height:4,width:150,borderRadius:99,background:"rgba(255,255,255,.4)",overflow:"hidden"}},
       h("div",{style:{height:"100%",width:(progress*100)+"%",background:"#FFFFFF",borderRadius:99,transition:"width .5s"}}))
     )
+   ):timerStyle==="flip"?h("div",{className:"pointer-events-none absolute left-1/2 z-[5] -translate-x-1/2 text-center",
+     style:{top:"calc(126px + env(safe-area-inset-top,0px))"}},
+    h("div",{style:{display:"flex",alignItems:"stretch",gap:8,justifyContent:"center"},
+      "aria-label":"番茄钟还剩 "+Yse(e.remainingMs)},
+     Yse(e.remainingMs).split(":").map(function(part,pi){
+      return h("span",{key:pi,style:{display:"flex",alignItems:"center",gap:8}},
+       pi===1?h("span",{style:{fontSize:34,fontWeight:900,color:"#FFF6E8",textShadow:"0 2px 10px rgba(0,0,0,.5)"}},":"):null,
+       h("span",{style:{position:"relative",display:"inline-block",background:"linear-gradient(180deg,#3A3448 0%,#2A2438 49%,#1E1A2C 51%,#2E2842 100%)",
+         borderRadius:14,padding:"8px 14px 10px",boxShadow:"0 14px 30px rgba(20,16,40,.5), inset 0 1px 0 rgba(255,246,232,.25)",
+         fontSize:52,fontWeight:900,color:"#FFF6E8",lineHeight:1,fontVariantNumeric:"tabular-nums",letterSpacing:2,minWidth:96}},
+        part,
+        h("span",{"aria-hidden":"true",style:{position:"absolute",left:0,right:0,top:"50%",height:2,background:"rgba(0,0,0,.55)",boxShadow:"0 1px 0 rgba(255,246,232,.18)"}}),
+        h("span",{"aria-hidden":"true",style:{position:"absolute",left:6,top:"50%",width:5,height:12,marginTop:-6,borderRadius:3,background:"#151222"}}),
+        h("span",{"aria-hidden":"true",style:{position:"absolute",right:6,top:"50%",width:5,height:12,marginTop:-6,borderRadius:3,background:"#151222"}})
+       ));
+     })
+    ),
+    h("div",{style:{marginTop:9,fontSize:12.5,fontWeight:800,color:"rgba(255,246,232,.95)",textShadow:"0 2px 8px rgba(0,0,0,.55)",letterSpacing:3}},"翻页牌 · 专注中")
    ):h("div",{className:"pointer-events-none absolute right-3 top-3 z-[5] text-right"},
     h("div",{style:{fontSize:44,fontWeight:900,color:"#FFF6E8",lineHeight:1,fontVariantNumeric:"tabular-nums",textShadow:"0 3px 16px rgba(0,0,0,.55)"},
       "aria-label":"还剩 "+Yse(e.remainingMs)},Yse(e.remainingMs)),
@@ -6643,7 +6863,7 @@ function Jse(e){
        onClick:function(){setCover(c.id);nh("zixishi-lofi-cover",c.id);},"aria-label":"封面 "+c.label},c.label);
     }),
     h("span",{style:{width:"100%",fontSize:12,fontWeight:800,opacity:0.85,marginTop:2}},"计时样式"),
-    [["classic","经典大字"],["ring","大圆环"],["minimal","小透明白字"],["pill","番茄胶囊"]].map(function(st){
+    [["classic","经典大字"],["ring","大圆环"],["minimal","小透明白字"],["flip","翻页牌"],["pill","番茄胶囊"]].map(function(st){
      return h("button",{key:st[0],type:"button",className:"zx-lofi-chip","aria-pressed":timerStyle===st[0],
        onClick:function(){setTimerStyle(st[0]);nh("zixishi-timer-style",st[0]);},"aria-label":"计时样式 "+st[1]},st[1]);
     })
@@ -6660,7 +6880,7 @@ function Jse(e){
        onClick:function(){selectTrack((trackIdx+1)%zxLofiTracks.length);}},"⏭")
     )
    ),
-   h("div",{style:{display:"flex",flexWrap:"wrap",gap:6,marginTop:8,maxHeight:78,overflowY:"auto",paddingRight:2},role:"group","aria-label":"选一首学习歌单，共 "+zxLofiTracks.length+" 首原创曲"},
+   h("div",{style:{display:"flex",flexWrap:"wrap",gap:6,marginTop:8,maxHeight:118,overflowY:"auto",paddingRight:2},role:"group","aria-label":"选一首学习歌单，共 "+zxLofiTracks.length+" 首原创曲"},
     zxLofiTracks.map(function(tr,i){
      return h("button",{key:tr.name,type:"button",className:"zx-lofi-chip","aria-pressed":trackIdx===i,
        onClick:function(){selectTrack(i);},"aria-label":"播放"+tr.name},tr.name);
@@ -6763,12 +6983,26 @@ let dish=order?.dish;
 return Ye.jsxDEV("div",{className:"zx-scene-root",children:[Ye.jsxDEV("div",{className:"zx-scene-head",children:[Ye.jsxDEV("button",{type:"button",onClick:e.onBack,"aria-label":"回小镇",className:"rounded-full bg-[var(--surface)] px-4 py-2 font-bold shadow",children:"← 小镇"},void 0,!1,void 0,this),Ye.jsxDEV("div",{className:"min-w-0",children:[Ye.jsxDEV("h1",{className:"truncate font-display text-2xl leading-tight",children:"阳光早餐店"},void 0,!1,void 0,this),Ye.jsxDEV("p",{className:"truncate text-sm text-[var(--dim)]",children:"煎饼果子 · 肉夹馍 · 手抓饼 · 豆浆"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),Ye.jsxDEV("span",{className:"ml-auto shrink-0 rounded-full bg-[#FFF1CF] px-3.5 py-1.5 font-round font-extrabold text-[#8A5A00] shadow",children:[e.me?.coins??0," 金币"]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),Ye.jsxDEV("div",{className:"flex h-[100dvh] flex-col overflow-y-auto px-3 pb-24 pt-[64px]",style:{background:"linear-gradient(180deg,#FFE9C9 0%,#FFF6E0 40%,#FFE3C2 100%)"},children:[Ye.jsxDEV("div",{className:"mx-auto w-full max-w-xl",children:[Ye.jsxDEV("div",{className:"relative overflow-hidden rounded-[28px] shadow-xl",style:{background:"linear-gradient(180deg,#FFD9A8,#FFF3D6)"},"aria-label":"早餐店摊位",children:[Ye.jsxDEV("div",{className:"flex h-9",style:{background:"repeating-linear-gradient(90deg,#E8762E 0 34px,#FFF6E0 34px 68px)",borderBottom:"4px solid #C95F1B"},"aria-hidden":!0},void 0,!1,void 0,this),Ye.jsxDEV("div",{className:"flex items-center justify-between px-4 pt-3",children:[Ye.jsxDEV("span",{className:"rounded-full bg-white/90 px-3 py-1 text-[12px] font-extrabold text-[#B5502E] shadow",children:phase==="playing"?`一班还剩 ${timeLeft} 秒 · 招呼 ${served} 位 · 已赚 ${earned} 金币`:phase==="done"?`收摊 · 招呼 ${served} 位 · 赚 ${earned} 金币`:"还没开工"},void 0,!1,void 0,this),Ye.jsxDEV("span",{className:"text-2xl","aria-hidden":!0,children:"☀️"},void 0,!1,void 0,this)]},void 0,!0,void 0,this),order?Ye.jsxDEV("div",{className:"px-4 pb-4 pt-2",children:[Ye.jsxDEV("div",{className:"flex items-center gap-3",children:[Ye.jsxDEV("span",{className:"flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white font-display text-lg text-[#B5502E] shadow",children:order.customer.slice(0,1)},void 0,!1,void 0,this),Ye.jsxDEV("div",{className:"min-w-0 flex-1",children:[Ye.jsxDEV("p",{className:"font-display text-lg leading-tight text-[#5A3A26]",children:[order.customer," 点了 ",dish.emoji," ",dish.name]},void 0,!0,void 0,this),Ye.jsxDEV("div",{className:"mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/80",role:"progressbar","aria-label":"客人耐心","aria-valuenow":Math.round(patience),"aria-valuemin":0,"aria-valuemax":100,children:Ye.jsxDEV("div",{className:"h-full rounded-full",style:{width:patience+"%",background:patience>50?"#5ED6A5":patience>25?"#FFC93C":"#FF6B6B",transition:"width .1s linear"}},void 0,!1,void 0,this)},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),Ye.jsxDEV("div",{className:"mt-3 flex items-center justify-center gap-4 rounded-3xl bg-[#8A5A33]/90 px-4 py-3",children:[Ye.jsxDEV("div",{className:"relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full shadow-inner",style:{background:"radial-gradient(circle,#4A4A55 55%,#26262E 100%)",border:"5px solid #6B6B78"},"aria-hidden":!0,children:Ye.jsxDEV("span",{className:"flex items-center justify-center rounded-full text-4xl",style:{width:34+stepIdx*13,height:34+stepIdx*13,background:dish.color,transition:"all .25s"},children:stepIdx>0?dish.emoji:""},void 0,!1,void 0,this)},void 0,!1,void 0,this),Ye.jsxDEV("ol",{className:"min-w-0 flex-1 space-y-1",children:dish.steps.map((s,i)=>Ye.jsxDEV("li",{className:`rounded-full px-3 py-1 text-[13px] font-extrabold ${i<stepIdx?"bg-[#5ED6A5] text-white":i===stepIdx?"bg-[#FFC93C] text-[#5A3A00]":"bg-white/25 text-white/85"}`,children:[i<stepIdx?"✓ ":i===stepIdx?"▶ ":"○ ",s[1]," ",s[0]]},s[0],!0,void 0,this))},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!0,void 0,this):Ye.jsxDEV("div",{className:"px-4 pb-5 pt-3 text-center",children:[Ye.jsxDEV("p",{className:"text-5xl","aria-hidden":!0,children:"🌯🥙🥞🥛"},void 0,!1,void 0,this),Ye.jsxDEV("p",{className:"mt-2 font-display text-lg text-[#B5502E]",children:"煎饼果子 12 金币 · 肉夹馍 11 · 手抓饼 10 · 豆浆 6"},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!0,void 0,this),Ye.jsxDEV("p",{className:"mt-3 rounded-2xl bg-white/90 px-3.5 py-2.5 text-sm font-bold leading-relaxed text-[#5A3A26] shadow","aria-live":"polite",children:msg},void 0,!1,void 0,this),phase==="playing"&&order&&Ye.jsxDEV("div",{className:"mt-3 grid grid-cols-2 gap-2",role:"group","aria-label":"按顺序完成做早餐的步骤",children:buttons.map((b)=>Ye.jsxDEV("button",{type:"button",onClick:()=>tapStep(b),"aria-label":`步骤：${b.label}`,className:`rounded-3xl px-3 py-3.5 font-display text-lg shadow active:scale-95 ${b.idx<stepIdx?"bg-[#DFF6E8] text-[#2E7D5B] opacity-60":"bg-white text-[#B5502E]"}`,children:[b.emoji," ",b.label]},b.label,!0,void 0,this))},void 0,!1,void 0,this),phase!=="playing"&&Ye.jsxDEV("div",{className:"mt-3 grid grid-cols-3 gap-2",role:"group","aria-label":"选择早餐打工难度",children:["low","mid","high"].map((lv)=>Ye.jsxDEV("button",{type:"button","aria-pressed":level===lv,onClick:()=>setLevel(lv),"aria-label":`${zxBreakfastLevels[lv].label}难度：${zxBreakfastLevels[lv].desc}`,className:`rounded-2xl px-2 py-2.5 font-display text-base shadow active:scale-95 ${level===lv?"bg-[#E8762E] text-white":"bg-white text-[#B5502E]"}`,children:zxBreakfastLevels[lv].label},lv,!1,void 0,this))},void 0,!1,void 0,this),phase!=="playing"&&Ye.jsxDEV("p",{className:"mt-2 text-center text-[12px] font-bold text-[#B5502E]",children:cfg.desc},void 0,!1,void 0,this),phase!=="playing"&&Ye.jsxDEV("button",{type:"button",onClick:start,"aria-label":phase==="idle"?"开工做早餐":"再打一班早餐工",className:"mt-3 w-full rounded-full bg-[#E8762E] px-6 py-4 font-display text-xl text-white shadow-xl active:scale-95",children:phase==="idle"?"开工！做早餐赚钱":"再打一班"},void 0,!1,void 0,this)]},void 0,!0,void 0,this)]},void 0,!1,void 0,this)]},void 0,!0,void 0,this)}
 /* zx 后院花园：每专心一次得一次种花机会，短时便宜小苗，长时好看大盆 */
 var zxPlantCatalog=[
- {id:"sprout",name:"小豆苗",emoji:"🌱",minMinutes:1,price:3,desc:"短时专心也能种，便宜又可爱"},
- {id:"daisy",name:"小雏菊",emoji:"🌼",minMinutes:15,price:8,desc:"15 分钟专心换一盆小太阳"},
- {id:"tulip",name:"郁金香",emoji:"🌷",minMinutes:25,price:14,desc:"一节番茄钟的奖励，粉粉的"},
- {id:"sunflower",name:"向日葵",emoji:"🌻",minMinutes:45,price:22,desc:"长时专心才开得这么大"},
- {id:"bonsai",name:"小松盆景",emoji:"🌲",minMinutes:60,price:32,desc:"一小时的耐心，慢慢长"},
- {id:"sakura",name:"樱花盆栽",emoji:"🌸",minMinutes:60,price:45,desc:"最漂亮的一盆，镇长专属"}
+ {id:"sprout",name:"小豆芽",emoji:"🌱",minMinutes:5,price:3,desc:"小芽档 · 刚冒头的小芽，和刚开始的你一样"},
+ {id:"cactus",name:"迷你仙人掌",emoji:"🌵",minMinutes:5,price:3,desc:"小芽档 · 不用常浇水，默默陪你"},
+ {id:"succulent",name:"小多肉",emoji:"🪴",minMinutes:5,price:3,desc:"小芽档 · 肉乎乎的，捏一下好心情"},
+ {id:"daisy",name:"小雏菊",emoji:"🌼",minMinutes:15,price:8,desc:"清新档 · 白白的小花，清清爽爽"},
+ {id:"mint",name:"薄荷",emoji:"🌿",minMinutes:15,price:8,desc:"清新档 · 掐一片叶子，脑子都清醒了"},
+ {id:"clover",name:"四叶草",emoji:"🍀",minMinutes:15,price:8,desc:"清新档 · 据说能带来考试好运"},
+ {id:"tomato",name:"小番茄",emoji:"🍅",minMinutes:25,price:14,desc:"番茄档 · 一个番茄钟，换一盆小番茄"},
+ {id:"sunflower",name:"向日葵",emoji:"🌻",minMinutes:25,price:14,desc:"番茄档 · 永远朝着光的方向"},
+ {id:"strawberry-pot",name:"草莓盆栽",emoji:"🍓",minMinutes:25,price:14,desc:"番茄档 · 红红的小草莓，甜甜的"},
+ {id:"rose",name:"玫瑰",emoji:"🌹",minMinutes:40,price:22,desc:"花园档 · 认真学完一长节，才配得上玫瑰"},
+ {id:"tulip",name:"郁金香",emoji:"🌷",minMinutes:40,price:22,desc:"花园档 · 春天的信，寄到后院"},
+ {id:"lavender",name:"薰衣草",emoji:"🪻",minMinutes:40,price:22,desc:"花园档 · 闻着它，今晚睡个好觉"},
+ {id:"sakura-tree",name:"樱花小树",emoji:"🌸",minMinutes:60,price:32,desc:"星月档 · 在后院看一场小小的樱花"},
+ {id:"hydrangea",name:"绣球花",emoji:"💠",minMinutes:60,price:32,desc:"星月档 · 一团团的，像夏天的云"},
+ {id:"moonflower",name:"月亮花",emoji:"🌙",minMinutes:60,price:32,desc:"星月档 · 只在认真学习的夜晚开花"},
+ {id:"golden-tree",name:"黄金发财树",emoji:"🌳",minMinutes:90,price:45,desc:"传说档 · 学满一个半小时的传说奖励"},
+ {id:"rainbow-rose",name:"彩虹玫瑰",emoji:"🌈",minMinutes:90,price:45,desc:"传说档 · 七种颜色，只开给坚持的人"},
+ {id:"star-fruit",name:"星星果树",emoji:"⭐",minMinutes:90,price:45,desc:"传说档 · 结满小星星的果树"},
+ {id:"bonsai",name:"小松盆景",emoji:"🌲",minMinutes:60,price:32,desc:"星月档 · 一小时的耐心，慢慢长"},
+ {id:"sakura",name:"樱花盆栽",emoji:"🌸",minMinutes:60,price:45,desc:"星月档 · 最漂亮的一盆，镇长专属"}
 ];
 function zxPlantCredit(minutes){
  try{
@@ -6808,7 +7042,7 @@ function zxBackyard(e){
  }
  return h("div",null,
   h("p",{className:"mt-1 text-sm leading-relaxed text-[var(--dim)]"},
-   "每专心学完一次，就能来后院选一盆种下：短时专心种便宜的小苗，长时专心种更好看的大盆。金币余额 "+(e.coins||0)+"。"),
+   "每专心学完一次，就能来后院选一盆种下：5 分钟小芽档 → 15 清新档 → 25 番茄档 → 40 花园档 → 60 星月档 → 90 传说档，学得越久盆栽越好看。金币余额 "+(e.coins||0)+"。"),
   credit!==null
    ?h("p",{className:"mt-3 rounded-2xl bg-[#E4F6EC] px-4 py-3 font-bold text-[#1E6B4A]"},
      "🌱 有 "+credits.length+" 次种花机会待用 · 这次是专心 "+credit+" 分钟换来的，选一盆种下吧")
