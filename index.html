@@ -11793,7 +11793,6 @@ function b1e({me:e,saving:t,onClose:a,onSave:o,onEditProfile:zxEdit}){let[s,l]=l
         <button type="button" class="zxg-cbtn small" data-k="reset" aria-label="回到路上">↩回路</button>
         <button type="button" class="zxg-cbtn small" data-k="brake" aria-label="刹车">🛑刹车</button>
         <button type="button" class="zxg-cbtn small" data-k="drift" aria-label="漂移">💨漂移</button>
-        <button type="button" class="zxg-cbtn" data-k="gas" aria-label="加速">▲</button>
       </div>
     </div>
   </div>
@@ -12026,7 +12025,7 @@ function b1e({me:e,saving:t,onClose:a,onSave:o,onEditProfile:zxEdit}){let[s,l]=l
       desc: "就在我们小镇里开：主街过学校和咖啡馆，穿神社鸟居，钻进自习山隧道穿山转个弯，再从东街回来跑 2 圈。车头是软软糯糯的动物脑袋！",
       goal: "绕小镇街道跑完 2 圈，名次越靠前奖励越多",
       rules: ["方向全靠你自己控：倾斜手机左右转向（先点下面按钮开启），也可以按 ◀ ▶ 或方向键。系统不会帮你打方向，不控好就会撞上建筑、路灯和护栏，冒着星星弹开。",
-              "按住 ▲ 油门，🛑 刹车（按住能倒车）；过弯时按住「💨漂移」+方向，松开喷出加速火焰。路上飘着⭐星星道具，吃到就加速。开上草地会变慢，卡住了点「↩回路」回到路上。左上角能开关音乐和音效。",
+              "车会自己往前开，不用按油门，你只管方向。想慢一点就按 🛑 刹车（按住能倒车），松开又自己往前开；过弯时按住「💨漂移」+方向，松开喷出加速火焰。路上飘着⭐星星道具，吃到就加速。开上草地会变慢，卡住了点「↩回路」回到路上。左上角能开关音乐和音效。",
               "路线：广场出发 → 主街（学校教室、晚霞咖啡馆、图书馆）→ 神社鸟居 → 自习山隧道（穿山转弯，里面有暖灯和弯道牌，慢一点）→ 东街 → 回广场。"],
       score: "名次决定奖励：第 1 名 60 金币，之后依次 45 / 35 / 25 / 18 / 12 金币。",
       reward: "桃桃开小猫车、小葵开小兔车、豆豆开企鹅车、娜娜开白熊车陪你一起跑，下课在小镇里兜一圈风。" },
@@ -13418,7 +13417,7 @@ function b1e({me:e,saving:t,onClose:a,onSave:o,onEditProfile:zxEdit}){let[s,l]=l
       var btnSteer = (keys.left || keys.arrowleft || keys.a ? 1 : 0) + (keys.right || keys.arrowright || keys.d ? -1 : 0);
       var steerTarget = btnSteer !== 0 ? btnSteer : (touchSteer !== 0 ? touchSteer : gyroSteer);
       steerVis = lerp(steerVis, steerTarget, Math.min(1, dt * 10));
-      var gas = !!(keys.gas || keys.arrowup || keys.w);
+      var gas = !keys.brake && !keys.arrowdown && !keys.s && count <= 0 && !finished; /* 自动往前开：不用按油门，玩家只控方向 */
       var brake = !!(keys.brake || keys.arrowdown || keys.s);
       var driftKey = !!(keys.drift || keys[" "] || keys.shift);
 
@@ -13431,7 +13430,7 @@ function b1e({me:e,saving:t,onClose:a,onSave:o,onEditProfile:zxEdit}){let[s,l]=l
           env.sfx.beep();
         }
         if (count <= 0) {
-          env.msg("🟢 GO！倾斜手机 / 按 ◀ ▶ 转向，别撞到建筑！", 1900);
+          env.msg("🟢 GO！车自己往前开，你只管倾斜手机 / 按 ◀ ▶ 转向！", 1900);
           env.sfx.go();
           engine(true);
         }
@@ -13471,14 +13470,18 @@ function b1e({me:e,saving:t,onClose:a,onSave:o,onEditProfile:zxEdit}){let[s,l]=l
         }
         boost = Math.max(0, boost - dt);
         var maxSpeed = offroad ? 13.5 : 31;
-        if (gas) fSpeed += (boost > 0 ? 34 : 21) * dt;
-        if (boost > 0) fSpeed += 17 * dt;
+        var cruise = offroad ? 12.5 : 25.5; /* 自动巡航速度：车自己往前开 */
+        if (boost > 0) {
+          fSpeed += 24 * dt; /* 星星/漂移加速道具 */
+        } else if (!brake && fSpeed < cruise) {
+          fSpeed += Math.min(cruise - fSpeed, 18 * dt); /* 松开刹车就自己加速往前 */
+        }
         if (brake) {
           if (fSpeed > 0.6) fSpeed -= 36 * dt;
           else fSpeed = Math.max(-9, fSpeed - 13 * dt);
+        } else if (boost <= 0 && fSpeed > cruise) {
+          fSpeed -= Math.min(fSpeed - cruise, 6 * dt); /* 加速结束后慢慢回到巡航速度 */
         }
-        if (!gas && boost <= 0) fSpeed -= fSpeed * 0.35 * dt + Math.sign(fSpeed) * Math.min(Math.abs(fSpeed), 2.2 * dt);
-        fSpeed -= fSpeed * Math.abs(fSpeed) * 0.0016 * dt * 10;
         if (fSpeed > maxSpeed && boost <= 0) fSpeed = Math.max(maxSpeed, fSpeed - 16 * dt);
         if (offroad && Math.abs(fSpeed) > 4 && Math.random() < 0.6) {
           spawn(px - fx * 1.2, 0.3, pz - fz * 1.2, (Math.random() - 0.5) * 2.4, 1.6 + Math.random() * 1.4, (Math.random() - 0.5) * 2.4, 0.6, "#8ED6A5", 4);
